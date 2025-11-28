@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logmaster - Armazém e Logística</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: Arial, sans-serif; color:#222; background-image:url('./image/fundo.gif'); background-repeat:no-repeat; background-position:center center; background-size:cover; background-attachment:fixed; }
+    h1,h2,h3 { margin:0; padding:0; }
+    :root { --clients-bg: #fff; }
+    .hero { position:relative; width:100%; height:100vh; padding:40px 24px; box-sizing:border-box; }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,78,138,0.55) 0%, rgba(10,78,138,0.35) 35%, rgba(10,78,138,0.2) 100%); }
+    .hero img { display:block; max-width:100%; height:auto; }
+    .hero-logo { position:absolute; top:20px; right:20px; width:6vw; max-width:80px; height:auto; z-index:2; }
+    .hero-content { position:absolute; top:50%; left:50%; transform:translate(-50%,-58%); color:white; text-align:center; max-width:800px; z-index:3; background-color: #0a4e8a; border-radius: 14px;}
+    .hero-content h1 { font-size:3.2rem; font-weight:800; text-shadow:0 4px 20px rgba(0,0,0,0.6); padding: 5%; }
+    .hero-content p { font-size:1.3rem; margin:20px 0; text-shadow:0 4px 20px rgba(0,0,0,0.6); }
+    .btn { background:#6294be; color:white; padding:16px 34px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:1.1rem; transition:transform .2s ease, box-shadow .2s ease; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(10,78,138,0.35); background-color: aqua; color: #0a4e8a;}
+    section { padding:80px 40px; max-width:1300px; margin:auto; }
+    .fullbg { padding:120px 40px; color:white; background-size:cover; background-position:center; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:30px; }
+    .card { background:#0a4e8a; padding:30px; color:white; border-radius:14px; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:transform .2s ease, box-shadow .2s ease; text-decoration:none; display:block; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,0.14); }
+    .section-title { font-size:2.3rem; font-weight:700; color:#0a4e8a; text-align:center; margin-bottom:40px; }
+    .section-text { font-size:1.2rem; line-height:1.7; max-width:900px; margin:auto; text-align:center; padding: 40px 40px;}
+    .section.alt .section-title { color:white; }
+    .section.alt { color:white; background:rgba(10,78,138,0.9); border-radius:14px; padding:40px 20px; }
+    .center { text-align:center; }
+    .text {padding: 20px;}
+    .cards-vertical { display:grid; grid-template-columns:repeat(4, 1fr); gap:0; }
+    .cards-horizontal { display:grid; grid-template-columns:repeat(4, 1fr); gap:0; }
+    .cards-vertical .card, .cards-horizontal .card { border-radius:0; padding:24px; box-shadow:none; }
+    .card-portrait { height:260px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+    .card-landscape { height:260px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+    .card-green { background:rgba(34,197,94,0.8); }
+    .card-red { background:rgba(239,68,68,0.8); }
+    .card-yellow { background:rgba(234,179,8,0.85); }
+    .card-blue { background:rgba(59,130,246,0.8); }
+    .card-purple { background:rgba(139,92,246,0.85); }
+    .card-teal { background:rgba(13,148,136,0.8); }
+    .card-orange { background:rgba(249,115,22,0.85); }
+    .card-slate { background:rgba(100,116,139,0.85); }
+    .brand-row { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .icon { width:64px; height:64px; margin-bottom:12px; display:block; }
+    .brand-row svg { width:72px; height:72px; }
+    footer { background:#0a4e8a; color:white; padding:32px 0; margin-top:40px; }
+    .footer-inner { max-width:1200px; margin:auto; padding:0 24px; text-align:left; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; align-items:start; }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns:1fr; gap:16px; } }
+    .footer-title { font-size:1rem; font-weight:700; margin-bottom:12px; }
+    .footer-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+    .footer-list a { color:#fff; text-decoration:none; }
+    .footer-list a:hover { text-decoration:underline; }
+    .footer-contact p { margin:6px 0; }
+    .footer-contact a { color:#fff; text-decoration:none; }
+    .footer-contact a:hover { text-decoration:underline; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.25); margin-top:20px; padding-top:16px; font-size:.9rem; text-align:center; }
+    .topbar { position:sticky; top:0; background:#fff; z-index:10; box-shadow:0 2px 12px rgba(0,0,0,0.08); }
+    .topbar-inner { max-width:1200px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:12px 24px; }
+    .logo { height:120px; width:auto; }
+    .menu { display:flex; gap:18px; }
+    .menu a { color:#0a4e8a; text-decoration:none; font-weight:600; }
+    .menu a:hover { text-decoration:underline; }
+    .map-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; }
+    @media (max-width: 900px) { .map-grid { grid-template-columns:1fr; } }
+    .map-embed { width:100%; height:360px; border:0; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.12); }
+    .clients-hero { position:absolute; left:50%; transform:translateX(-50%); bottom:8px; z-index:2; background:var(--clients-bg); border-radius:14px; padding:18px 24px; box-shadow:0 6px 20px rgba(0,0,0,0.18); }
+    .clients-title { color:#0a4e8a; font-weight:700; text-align:center; margin-bottom:10px; }
+    .clients-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; align-items:center; justify-items:center; }
+    .client-item { background:var(--clients-bg); border-radius:12px; width:220px; height:110px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .client-logo { width:100%; height:100%; object-fit:contain; display:block; background:var(--clients-bg); }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html"><img src="./image/logo.png" alt="Logmaster" class="logo" /></a>
+    <nav class="menu">
+      <a href="sobre.html">Sobre</a>
+      <a href="estrutura.html">Estrutura</a>
+      <a href="orcamento.html">Orçamento</a>
+      <a href="trabalhe.html">Trabalhe Conosco</a>
+      <a href="contato.html">Contato</a>
+      <a href="denuncias.html">Canal de Denúncias</a>
+    </nav>
+  </div>
+  </header>
+
+<!-- HERO -->
+<div id="sobre" class="hero">
+  <div class="hero-content">
+    <h1>ARMAZÉM E LOGÍSTICA DE PRODUTOS CONGELADOS E RESFRIADOS</h1>
+    <a class="btn" href="contato.html">ENTRAR EM CONTATO</a>
+  </div>
+  <div class="clients-hero">
+      <div class="clients-title">Clientes já atendidos</div>
+      <div class="clients-row">
+      <div class="client-item"><img class="client-logo" src="./image/suinco.png" alt="Suinco" /></div>
+      <div class="client-item"><img class="client-logo" src="./image/brf.png" alt="BRF" /></div>
+      <div class="client-item"><img class="client-logo" src="./image/vigor.png" alt="Vigor" /></div>
+      <div class="client-item"><img class="client-logo" src="./image/jbs.png" alt="JBS" /></div>
+      </div>
+    </div>
+  </div>
+
+<!-- SOBRE (INTEGRADO NOS CARDS) -->
+
+<!-- CARDS SEPARADOS -->
+<section id="estrutura" class="section alt">
+  <h2 class="section-title">Operação, Frota e Marcas</h2>
+  <div class="cards-vertical">
+    <a class="card card-portrait card-green" href="armazenagem.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="20" y="36" width="24" height="16" rx="2" fill="white"/><rect x="18" y="24" width="28" height="16" rx="2" fill="white"/><rect x="16" y="12" width="32" height="16" rx="2" fill="white"/></svg>
+      <h3>Armazenagem</h3>
+      
+    </a>
+    <a class="card card-portrait card-red" href="crossdocking.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M12 20 H28 L24 14" stroke="white" stroke-width="4" fill="none"/><rect x="28" y="28" width="8" height="8" fill="white"/><path d="M52 44 H36 L40 50" stroke="white" stroke-width="4" fill="none"/><path d="M20 24 L44 40" stroke="white" stroke-width="4" fill="none"/></svg>
+      <h3>Crossdocking</h3>
+      
+    </a>
+    <a class="card card-portrait card-yellow" href="picking.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="6" fill="none" stroke="white" stroke-width="4"/><line x1="20" y1="24" x2="38" y2="24" stroke="white" stroke-width="4"/><line x1="20" y1="32" x2="38" y2="32" stroke="white" stroke-width="4"/><polyline points="20,40 24,44 32,36" fill="none" stroke="white" stroke-width="4"/></svg>
+      <h3>Picking</h3>
+      
+    </a>
+    <a class="card card-portrait card-purple" href="rotas.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 52 V28" stroke="white" stroke-width="4" fill="none"/><path d="M32 28 L20 16" stroke="white" stroke-width="4" fill="none"/><path d="M32 28 L44 16" stroke="white" stroke-width="4" fill="none"/><polyline points="20,16 18,22 14,18" fill="none" stroke="white" stroke-width="4"/><polyline points="44,16 46,22 50,18" fill="none" stroke="white" stroke-width="4"/></svg>
+      <h3>Rotas</h3>
+      
+    </a>
+  </div>
+  <div class="cards-horizontal">
+    <a class="card card-landscape card-blue" href="distribuicao.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="26" width="32" height="16" fill="white"/><rect x="40" y="30" width="12" height="12" fill="white"/><circle cx="20" cy="48" r="4" fill="white"/><circle cx="44" cy="48" r="4" fill="white"/></svg>
+      <h3>Distribuição</h3>
+      
+    </a>
+    <a class="card card-landscape card-teal" href="salas.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" fill="none" stroke="white" stroke-width="4"/><rect x="18" y="20" width="8" height="8" fill="white"/><rect x="30" y="20" width="8" height="8" fill="white"/><rect x="42" y="20" width="8" height="8" fill="white"/><rect x="18" y="32" width="8" height="8" fill="white"/><rect x="30" y="32" width="8" height="8" fill="white"/><rect x="42" y="32" width="8" height="12" fill="white"/></svg>
+      <h3>Salas Disponíveis</h3>
+      
+    </a>
+    <a class="card card-landscape card-orange" href="fotos.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="24" rx="4" fill="none" stroke="white" stroke-width="4"/><circle cx="32" cy="30" r="8" fill="white"/><rect x="22" y="44" width="20" height="4" fill="white"/></svg>
+      <h3>Fotos</h3>
+      
+    </a>
+    <a class="card card-landscape card-slate" href="mapa.html">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="32" rx="4" fill="none" stroke="white" stroke-width="4"/><path d="M16 22 L28 26 L20 34" fill="none" stroke="white" stroke-width="4"/><path d="M36 24 L46 20 L44 34" fill="none" stroke="white" stroke-width="4"/><circle cx="32" cy="30" r="4" fill="white"/></svg>
+      <h3>Mapa</h3>
+      
+    </a>
+  </div>
+</section>
+
+<section id="mapa" class="section">
+  <h2 class="section-title">Localização</h2>
+  <div class="map-grid">
+    <iframe class="map-embed" src="https://www.google.com/maps?q=Rua%20Eurico%20Temporal%2C%2017%2C%20Val%C3%A9ria%2C%20Salvador%20-%20BA%2C%2041300-140&output=embed&hl=pt-BR" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe class="map-embed" src="https://www.google.com/maps?q=Rua%20Eurico%20Temporal%2C%2017%2C%20Val%C3%A9ria%2C%20Salvador%20-%20BA%2C%2041300-140&t=k&output=embed&hl=pt-BR" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="section alt center">
+  <h2 class="section-title">Entre em Contato</h2>
+  <a class="btn" href="mailto:contato@logmaster.com" style="background:white; color:#0a4e8a;">Enviar Email</a>
+  <a class="btn" href="https://wa.me/5599999999999">WhatsApp</a>
+</section>
+
+<footer>
+  <div id="orcamento"></div>
+  <div id="trabalhe"></div>
+  <div id="denuncias"></div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-contact">
+        <div class="footer-title">Contato</div>
+        <p>Rua Eurico Temporal, 17, Térreo — Valéria, Salvador — BA, 41300-140</p>
+        <p>Email: <a href="mailto:contato@logmaster.com">contato@logmaster.com</a></p>
+        <p>Telefone: (71) 3000-0000</p>
+        <p>WhatsApp: <a href="https://wa.me/5571999999999">(71) 99999-9999</a></p>
+      </div>
+      <div>
+        <div class="footer-title">Serviços</div>
+        <ul class="footer-list">
+          <li><a href="armazenagem.html">Armazenagem</a></li>
+          <li><a href="crossdocking.html">Crossdocking</a></li>
+          <li><a href="distribuicao.html">Distribuição</a></li>
+          <li><a href="rotas.html">Rotas</a></li>
+          <li><a href="picking.html">Picking</a></li>
+          <li><a href="salas.html">Salas</a></li>
+          <li><a href="fotos.html">Fotos</a></li>
+          <li><a href="mapa.html">Mapa</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Institucional</div>
+        <ul class="footer-list">
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="trabalhe.html">Trabalhe Conosco</a></li>
+          <li><a href="denuncias.html">Canal de Denúncia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Logmaster. Todos os direitos reservados.</div>
+  </div>
+  </footer>
+
+<script>
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estrutura - Logmaster</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: Arial, sans-serif; color:#222; background-image:url('./image/fundo.gif'); background-repeat:no-repeat; background-position:center center; background-size:cover; background-attachment:fixed; }
+    h1,h2,h3 { margin:0; padding:0; }
+    .hero { position:relative; width:100%; height:40vh; padding:40px 24px; box-sizing:border-box; }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,78,138,0.55) 0%, rgba(10,78,138,0.35) 35%, rgba(10,78,138,0.2) 100%); }
+    .hero-content { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; text-align:center; max-width:800px; z-index:3; background-color:#0a4e8a; border-radius:14px; padding:40px; }
+    footer { background:#0a4e8a; color:white; padding:32px 0; margin-top:40px; }
+    .footer-inner { max-width:1200px; margin:auto; padding:0 24px; text-align:left; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; align-items:start; }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns:1fr; gap:16px; } }
+    .footer-title { font-size:1rem; font-weight:700; margin-bottom:12px; }
+    .footer-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+    .footer-list a { color:#fff; text-decoration:none; }
+    .footer-list a:hover { text-decoration:underline; }
+    .footer-contact p { margin:6px 0; }
+    .footer-contact a { color:#fff; text-decoration:none; }
+    .footer-contact a:hover { text-decoration:underline; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.25); margin-top:20px; padding-top:16px; font-size:.9rem; text-align:center; }
+    .topbar { position:sticky; top:0; background:#fff; z-index:10; box-shadow:0 2px 12px rgba(0,0,0,0.08); }
+    .topbar-inner { max-width:1200px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:12px 24px; }
+    .logo { height:120px; width:auto; }
+    .menu { display:flex; gap:18px; }
+    .menu a { color:#0a4e8a; text-decoration:none; font-weight:600; }
+    .menu a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html"><img src="./image/logo.png" alt="Logmaster" class="logo" /></a>
+    <nav class="menu">
+      <a href="sobre.html">Sobre</a>
+      <a href="estrutura.html">Estrutura</a>
+      <a href="orcamento.html">Orçamento</a>
+      <a href="trabalhe.html">Trabalhe Conosco</a>
+      <a href="contato.html">Contato</a>
+      <a href="denuncias.html">Canal de Denúncias</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Estrutura</h1>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-contact">
+        <div class="footer-title">Contato</div>
+        <p>Rua Eurico Temporal, 17, Térreo — Valéria, Salvador — BA, 41300-140</p>
+        <p>Email: <a href="mailto:contato@logmaster.com">contato@logmaster.com</a></p>
+        <p>Telefone: (71) 3000-0000</p>
+        <p>WhatsApp: <a href="https://wa.me/5571999999999">(71) 99999-9999</a></p>
+      </div>
+      <div>
+        <div class="footer-title">Serviços</div>
+        <ul class="footer-list">
+          <li><a href="armazenagem.html">Armazenagem</a></li>
+          <li><a href="crossdocking.html">Crossdocking</a></li>
+          <li><a href="distribuicao.html">Distribuição</a></li>
+          <li><a href="rotas.html">Rotas</a></li>
+          <li><a href="picking.html">Picking</a></li>
+          <li><a href="salas.html">Salas</a></li>
+          <li><a href="fotos.html">Fotos</a></li>
+          <li><a href="mapa.html">Mapa</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Institucional</div>
+        <ul class="footer-list">
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="trabalhe.html">Trabalhe Conosco</a></li>
+          <li><a href="denuncias.html">Canal de Denúncia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Logmaster. Todos os direitos reservados.</div>
+  </div>
+</footer>
+</body>
+</html>

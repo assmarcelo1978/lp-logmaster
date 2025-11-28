@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato - Logmaster</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: Arial, sans-serif; color:#222; background-image:url('./image/fundo.gif'); background-repeat:no-repeat; background-position:center center; background-size:cover; background-attachment:fixed; }
+    h1,h2,h3 { margin:0; padding:0; }
+    .hero { position:relative; width:100%; height:40vh; padding:40px 24px; box-sizing:border-box; }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,78,138,0.55) 0%, rgba(10,78,138,0.35) 35%, rgba(10,78,138,0.2) 100%); }
+    .hero-content { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; text-align:center; max-width:900px; z-index:3; background-color:#0a4e8a; border-radius:14px; padding:24px 40px; }
+    .btn { background:#6294be; color:white; padding:16px 34px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:1.1rem; transition:transform .2s ease, box-shadow .2s ease; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(10,78,138,0.35); background-color:aqua; color:#0a4e8a; }
+    .map-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; max-width:1200px; margin:40px auto; padding:0 24px; }
+    @media (max-width: 900px) { .map-grid { grid-template-columns:1fr; } }
+    .map-embed { width:100%; height:420px; border:0; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.12); }
+    footer { background:#0a4e8a; color:white; padding:32px 0; margin-top:40px; }
+    .footer-inner { max-width:1200px; margin:auto; padding:0 24px; text-align:left; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; align-items:start; }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns:1fr; gap:16px; } }
+    .footer-title { font-size:1rem; font-weight:700; margin-bottom:12px; }
+    .footer-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+    .footer-list a { color:#fff; text-decoration:none; }
+    .footer-list a:hover { text-decoration:underline; }
+    .footer-contact p { margin:6px 0; }
+    .footer-contact a { color:#fff; text-decoration:none; }
+    .footer-contact a:hover { text-decoration:underline; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.25); margin-top:20px; padding-top:16px; font-size:.9rem; text-align:center; }
+    .topbar { position:sticky; top:0; background:#fff; z-index:10; box-shadow:0 2px 12px rgba(0,0,0,0.08); }
+    .topbar-inner { max-width:1200px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:12px 24px; }
+    .logo { height:120px; width:auto; }
+    .menu { display:flex; gap:18px; }
+    .menu a { color:#0a4e8a; text-decoration:none; font-weight:600; }
+  .menu a:hover { text-decoration:underline; }
+    .section { max-width:1200px; margin:40px auto; padding:0 24px; }
+    .section-title { color:#0a4e8a; font-size:2rem; margin-bottom:12px; }
+    .form { background:#ffffffcc; backdrop-filter:blur(2px); border-radius:12px; padding:24px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; }
+    @media (max-width: 900px) { .form-grid { grid-template-columns:1fr; } }
+    .form-group { display:flex; flex-direction:column; gap:8px; }
+    .form-group input, .form-group textarea { padding:10px 12px; border:1px solid #c7d2da; border-radius:8px; font-size:1rem; }
+    .contacts p { margin:6px 0; }
+    .form-box { background:#0a4e8a; border-radius:14px; padding:24px; color:#cfe2f8; }
+    .form-box .section-title { color:#cfe2f8; }
+    .form label { color:#0a4e8a; }
+    .form-group input, .form-group textarea { color:#0a4e8a; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color:#6294be; }
+    .form-box .contacts p, .form-box .contacts a { color:#cfe2f8; }
+    .actions { display:flex; gap:12px; margin:12px 0 20px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html"><img src="./image/logo.png" alt="Logmaster" class="logo" /></a>
+    <nav class="menu">
+      <a href="sobre.html">Sobre</a>
+      <a href="estrutura.html">Estrutura</a>
+      <a href="orcamento.html">Orçamento</a>
+      <a href="trabalhe.html">Trabalhe Conosco</a>
+      <a href="contato.html">Contato</a>
+      <a href="denuncias.html">Canal de Denúncias</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Contato</h1>
+  </div>
+</div>
+
+ 
+
+<section class="section">
+  <div class="form-box">
+    <h2 class="section-title">Fale Conosco</h2>
+    <div class="actions">
+      <a class="btn" href="mailto:contato@logmaster.com">Enviar Email</a>
+      <a class="btn" href="https://wa.me/5571999999999">WhatsApp</a>
+    </div>
+    <div class="contacts">
+      <p><strong>E-mail:</strong> <a href="mailto:contato@logmaster.com">contato@logmaster.com</a></p>
+      <p><strong>Telefone:</strong> (71) 3000-0000</p>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/5571999999999">(71) 99999-9999</a></p>
+      <p><strong>Endereço:</strong> Rua Eurico Temporal, 17, Térreo — Valéria, Salvador — BA, 41300-140</p>
+    </div>
+
+    <form class="form" action="mailto:contato@logmaster.com" method="POST" enctype="text/plain">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" name="nome" required />
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" name="telefone" />
+        </div>
+        <div class="form-group">
+          <label>Assunto</label>
+          <input type="text" name="assunto" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea name="mensagem" rows="6" required></textarea>
+      </div>
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+  </div>
+</section>
+
+<div class="map-grid">
+  <iframe class="map-embed" src="https://www.google.com/maps?q=Rua%20Eurico%20Temporal%2C%2017%2C%20Val%C3%A9ria%2C%20Salvador%20-%20BA%2C%2041300-140&output=embed&hl=pt-BR" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe class="map-embed" src="https://www.google.com/maps?q=Rua%20Eurico%20Temporal%2C%2017%2C%20Val%C3%A9ria%2C%20Salvador%20-%20BA%2C%2041300-140&t=k&output=embed&hl=pt-BR" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-contact">
+        <div class="footer-title">Contato</div>
+        <p>Rua Eurico Temporal, 17, Térreo — Valéria, Salvador — BA, 41300-140</p>
+        <p>Email: <a href="mailto:contato@logmaster.com">contato@logmaster.com</a></p>
+        <p>Telefone: (71) 3000-0000</p>
+        <p>WhatsApp: <a href="https://wa.me/5571999999999">(71) 99999-9999</a></p>
+      </div>
+      <div>
+        <div class="footer-title">Serviços</div>
+        <ul class="footer-list">
+          <li><a href="armazenagem.html">Armazenagem</a></li>
+          <li><a href="crossdocking.html">Crossdocking</a></li>
+          <li><a href="distribuicao.html">Distribuição</a></li>
+          <li><a href="rotas.html">Rotas</a></li>
+          <li><a href="picking.html">Picking</a></li>
+          <li><a href="salas.html">Salas</a></li>
+          <li><a href="fotos.html">Fotos</a></li>
+          <li><a href="mapa.html">Mapa</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Institucional</div>
+        <ul class="footer-list">
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="trabalhe.html">Trabalhe Conosco</a></li>
+          <li><a href="denuncias.html">Canal de Denúncia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Logmaster. Todos os direitos reservados.</div>
+  </div>
+</footer>
+</body>
+</html>
